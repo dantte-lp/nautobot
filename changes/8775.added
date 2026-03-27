@@ -1,0 +1,1 @@
+Added 91 new interface types and 6 new power port types to `InterfaceTypeChoices` and `PowerPortTypeChoices` to align with NetBox upstream devicetype-library.

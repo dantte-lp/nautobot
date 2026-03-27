@@ -237,6 +237,7 @@ class PowerPortTypeChoices(ChoiceSet):
     TYPE_IEC_C16 = "iec-60320-c16"
     TYPE_IEC_C20 = "iec-60320-c20"
     TYPE_IEC_C22 = "iec-60320-c22"
+    TYPE_IEC_60320_C18 = "iec-60320-c18"
     # IEC 60309
     TYPE_IEC_PNE4H = "iec-60309-p-n-e-4h"
     TYPE_IEC_PNE6H = "iec-60309-p-n-e-6h"
@@ -296,6 +297,7 @@ class PowerPortTypeChoices(ChoiceSet):
     TYPE_NEMA_L1560P = "nema-l15-60p"
     TYPE_NEMA_L2120P = "nema-l21-20p"
     TYPE_NEMA_L2130P = "nema-l21-30p"
+    TYPE_NEMA_L22_20P = "nema-l22-20p"
     TYPE_NEMA_L2230P = "nema-l22-30p"
     # California style
     TYPE_CS6361C = "cs6361c"
@@ -338,6 +340,11 @@ class PowerPortTypeChoices(ChoiceSet):
     TYPE_NEUTRIK_POWERCON_TRUE1 = "neutrik-powercon-true1"
     TYPE_NEUTRIK_POWERCON_TRUE1_TOP = "neutrik-powercon-true1-top"
     TYPE_UBIQUITI_SMARTPOWER = "ubiquiti-smartpower"
+    # Molex
+    TYPE_MOLEX_MICRO_FIT_1X2 = "molex-micro-fit-1x2"
+    TYPE_MOLEX_MICRO_FIT_2X2 = "molex-micro-fit-2x2"
+    TYPE_MOLEX_MICRO_FIT_2X3 = "molex-micro-fit-2x3"
+    TYPE_MOLEX_MICRO_FIT_2X4 = "molex-micro-fit-2x4"
     # Other
     TYPE_HARDWIRED = "hardwired"
     TYPE_OTHER = "other"
@@ -352,6 +359,7 @@ class PowerPortTypeChoices(ChoiceSet):
                 (TYPE_IEC_C16, "C16"),
                 (TYPE_IEC_C20, "C20"),
                 (TYPE_IEC_C22, "C22"),
+                (TYPE_IEC_60320_C18, "C18"),
             ),
         ),
         (
@@ -427,6 +435,7 @@ class PowerPortTypeChoices(ChoiceSet):
                 (TYPE_NEMA_L1560P, "NEMA L15-60P"),
                 (TYPE_NEMA_L2120P, "NEMA L21-20P"),
                 (TYPE_NEMA_L2130P, "NEMA L21-30P"),
+                (TYPE_NEMA_L22_20P, "NEMA L22-20P"),
                 (TYPE_NEMA_L2230P, "NEMA L22-30P"),
             ),
         ),
@@ -484,6 +493,15 @@ class PowerPortTypeChoices(ChoiceSet):
                 (TYPE_NEUTRIK_POWERCON_TRUE1, "Neutrik powerCON TRUE1"),
                 (TYPE_NEUTRIK_POWERCON_TRUE1_TOP, "Neutrik powerCON TRUE1 TOP"),
                 (TYPE_UBIQUITI_SMARTPOWER, "Ubiquiti SmartPower"),
+            ),
+        ),
+        (
+            "Molex",
+            (
+                (TYPE_MOLEX_MICRO_FIT_1X2, "Molex Micro-Fit 1x2"),
+                (TYPE_MOLEX_MICRO_FIT_2X2, "Molex Micro-Fit 2x2"),
+                (TYPE_MOLEX_MICRO_FIT_2X3, "Molex Micro-Fit 2x3"),
+                (TYPE_MOLEX_MICRO_FIT_2X4, "Molex Micro-Fit 2x4"),
             ),
         ),
         (
@@ -792,6 +810,34 @@ class InterfaceTypeChoices(ChoiceSet):
     TYPE_5GE_FIXED = "5gbase-t"
     TYPE_10GE_FIXED = "10gbase-t"
     TYPE_10GE_CX4 = "10gbase-cx4"
+    # Ethernet (fixed) - PHY-level types
+    TYPE_100ME_SFP = "100base-x-sfp"
+    TYPE_1GE_BX10_D = "1000base-bx10-d"
+    TYPE_1GE_BX10_U = "1000base-bx10-u"
+    TYPE_1GE_CWDM = "1000base-cwdm"
+    TYPE_1GE_CX = "1000base-cx"
+    TYPE_1GE_DWDM = "1000base-dwdm"
+    TYPE_1GE_EX = "1000base-ex"
+    TYPE_1GE_LSX = "1000base-lsx"
+    TYPE_1GE_LX = "1000base-lx"
+    TYPE_1GE_LX10 = "1000base-lx10"
+    TYPE_1GE_SX = "1000base-sx"
+    TYPE_1GE_TX = "1000base-tx"
+    TYPE_1GE_ZX = "1000base-zx"
+    TYPE_10GE_BR_D = "10gbase-br-d"
+    TYPE_10GE_BR_U = "10gbase-br-u"
+    TYPE_10GE_CU = "10gbase-cu"
+    TYPE_10GE_ER = "10gbase-er"
+    TYPE_10GE_LR = "10gbase-lr"
+    TYPE_10GE_LRM = "10gbase-lrm"
+    TYPE_10GE_LX4 = "10gbase-lx4"
+    TYPE_10GE_SR = "10gbase-sr"
+    TYPE_10GE_ZR = "10gbase-zr"
+    TYPE_25GE_CR = "25gbase-cr"
+    TYPE_25GE_ER = "25gbase-er"
+    TYPE_25GE_LR = "25gbase-lr"
+    TYPE_25GE_SR = "25gbase-sr"
+    TYPE_25GE_T = "25gbase-t"
     TYPE_10GE_SFP_PLUS = "10gbase-x-sfpp"
     TYPE_10GE_XFP = "10gbase-x-xfp"
     TYPE_10GE_XENPAK = "10gbase-x-xenpak"
@@ -824,6 +870,59 @@ class InterfaceTypeChoices(ChoiceSet):
     TYPE_800GE_OSFP_XD = "800gbase-x-osfp-xd"
     TYPE_1600GE_OSFP = "1600gbase-x-osfp"
     TYPE_1600GE_OSFP_XD = "1600gbase-x-osfp-xd"
+    TYPE_40GE_CR4 = "40gbase-cr4"
+    TYPE_40GE_ER4 = "40gbase-er4"
+    TYPE_40GE_FR4 = "40gbase-fr4"
+    TYPE_40GE_LR4 = "40gbase-lr4"
+    TYPE_40GE_SR4 = "40gbase-sr4"
+    TYPE_40GE_SR4_BD = "40gbase-sr4-bd"
+    TYPE_50GE_CR = "50gbase-cr"
+    TYPE_50GE_ER = "50gbase-er"
+    TYPE_50GE_FR = "50gbase-fr"
+    TYPE_50GE_LR = "50gbase-lr"
+    TYPE_50GE_SR = "50gbase-sr"
+    TYPE_100GE_CR1 = "100gbase-cr1"
+    TYPE_100GE_CR2 = "100gbase-cr2"
+    TYPE_100GE_CR4 = "100gbase-cr4"
+    TYPE_100GE_CR10 = "100gbase-cr10"
+    TYPE_100GE_CWDM4 = "100gbase-cwdm4"
+    TYPE_100GE_DR = "100gbase-dr"
+    TYPE_100GE_ER4 = "100gbase-er4"
+    TYPE_100GE_FR1 = "100gbase-fr1"
+    TYPE_100GE_LR1 = "100gbase-lr1"
+    TYPE_100GE_LR4 = "100gbase-lr4"
+    TYPE_100GE_SR1 = "100gbase-sr1"
+    TYPE_100GE_SR1_2 = "100gbase-sr1.2"
+    TYPE_100GE_SR2 = "100gbase-sr2"
+    TYPE_100GE_SR4 = "100gbase-sr4"
+    TYPE_100GE_SR10 = "100gbase-sr10"
+    TYPE_100GE_ZR = "100gbase-zr"
+    TYPE_200GE_CR2 = "200gbase-cr2"
+    TYPE_200GE_CR4 = "200gbase-cr4"
+    TYPE_200GE_DR4 = "200gbase-dr4"
+    TYPE_200GE_ER4 = "200gbase-er4"
+    TYPE_200GE_FR4 = "200gbase-fr4"
+    TYPE_200GE_LR4 = "200gbase-lr4"
+    TYPE_200GE_SR2 = "200gbase-sr2"
+    TYPE_200GE_SR4 = "200gbase-sr4"
+    TYPE_200GE_VR2 = "200gbase-vr2"
+    TYPE_400GE_CR4 = "400gbase-cr4"
+    TYPE_400GE_DR4 = "400gbase-dr4"
+    TYPE_400GE_ER8 = "400gbase-er8"
+    TYPE_400GE_FR4 = "400gbase-fr4"
+    TYPE_400GE_FR8 = "400gbase-fr8"
+    TYPE_400GE_LR4 = "400gbase-lr4"
+    TYPE_400GE_LR8 = "400gbase-lr8"
+    TYPE_400GE_SR4 = "400gbase-sr4"
+    TYPE_400GE_SR4_2 = "400gbase-sr4_2"
+    TYPE_400GE_SR8 = "400gbase-sr8"
+    TYPE_400GE_SR16 = "400gbase-sr16"
+    TYPE_400GE_VR4 = "400gbase-vr4"
+    TYPE_400GE_ZR = "400gbase-zr"
+    TYPE_800GE_CR8 = "800gbase-cr8"
+    TYPE_800GE_DR8 = "800gbase-dr8"
+    TYPE_800GE_SR8 = "800gbase-sr8"
+    TYPE_800GE_VR8 = "800gbase-vr8"
 
     # Ethernet Backplane
     TYPE_1GE_KX = "1000base-kx"
@@ -835,6 +934,8 @@ class InterfaceTypeChoices(ChoiceSet):
     TYPE_100GE_KP4 = "100gbase-kp4"
     TYPE_100GE_KR2 = "100gbase-kr2"
     TYPE_100GE_KR4 = "100gbase-kr4"
+    TYPE_2GE_KX = "2.5gbase-kx"
+    TYPE_5GE_KR = "5gbase-kr"
 
     # Wireless
     TYPE_80211A = "ieee802.11a"
@@ -844,6 +945,8 @@ class InterfaceTypeChoices(ChoiceSet):
     TYPE_80211AD = "ieee802.11ad"
     TYPE_80211AX = "ieee802.11ax"
     TYPE_80211AY = "ieee802.11ay"
+    TYPE_80211BE = "ieee802.11be"
+    TYPE_802154 = "ieee802.15.4"
     TYPE_802151 = "ieee802.15.1"
     TYPE_OTHER_WIRELESS = "other-wireless"
 
@@ -851,6 +954,8 @@ class InterfaceTypeChoices(ChoiceSet):
     TYPE_GSM = "gsm"
     TYPE_CDMA = "cdma"
     TYPE_LTE = "lte"
+    TYPE_4G = "4g"
+    TYPE_5G = "5g"
 
     # SONET
     TYPE_SONET_OC3 = "sonet-oc3"
@@ -873,6 +978,7 @@ class InterfaceTypeChoices(ChoiceSet):
     TYPE_64GFC_SFP_DD = "64gfc-sfpdd"
     TYPE_64GFC_SFP_PLUS = "64gfc-sfpp"
     TYPE_128GFC_QSFP28 = "128gfc-sfp28"
+    TYPE_128GFC_QSFP28_ALT = "128gfc-qsfp28"
 
     # InfiniBand
     TYPE_INFINIBAND_SDR = "infiniband-sdr"
@@ -912,6 +1018,7 @@ class InterfaceTypeChoices(ChoiceSet):
 
     # Coaxial
     TYPE_DOCSIS = "docsis"
+    TYPE_MOCA = "moca"
 
     # PON
     TYPE_GPON = "gpon"
@@ -920,6 +1027,9 @@ class InterfaceTypeChoices(ChoiceSet):
     TYPE_NG_PON2 = "ng-pon2"
     TYPE_EPON = "epon"
     TYPE_10G_EPON = "10g-epon"
+    TYPE_25G_PON = "25g-pon"
+    TYPE_50G_PON = "50g-pon"
+    TYPE_BPON = "bpon"
 
     # Stacking
     TYPE_STACKWISE = "cisco-stackwise"
@@ -962,6 +1072,33 @@ class InterfaceTypeChoices(ChoiceSet):
                 (TYPE_5GE_FIXED, "5GBASE-T (5GE)"),
                 (TYPE_10GE_FIXED, "10GBASE-T (10GE)"),
                 (TYPE_10GE_CX4, "10GBASE-CX4 (10GE)"),
+                (TYPE_100ME_SFP, "SFP (100M)"),
+                (TYPE_1GE_BX10_D, "1000BASE-BX10-D (1GE)"),
+                (TYPE_1GE_BX10_U, "1000BASE-BX10-U (1GE)"),
+                (TYPE_1GE_CWDM, "1000BASE-CWDM (1GE)"),
+                (TYPE_1GE_CX, "1000BASE-CX (1GE)"),
+                (TYPE_1GE_DWDM, "1000BASE-DWDM (1GE)"),
+                (TYPE_1GE_EX, "1000BASE-EX (1GE)"),
+                (TYPE_1GE_LSX, "1000BASE-LSX (1GE)"),
+                (TYPE_1GE_LX, "1000BASE-LX (1GE)"),
+                (TYPE_1GE_LX10, "1000BASE-LX10 (1GE)"),
+                (TYPE_1GE_SX, "1000BASE-SX (1GE)"),
+                (TYPE_1GE_TX, "1000BASE-TX (1GE)"),
+                (TYPE_1GE_ZX, "1000BASE-ZX (1GE)"),
+                (TYPE_10GE_BR_D, "10GBASE-BR-D (10GE)"),
+                (TYPE_10GE_BR_U, "10GBASE-BR-U (10GE)"),
+                (TYPE_10GE_CU, "10GBASE-CU (10GE)"),
+                (TYPE_10GE_ER, "10GBASE-ER (10GE)"),
+                (TYPE_10GE_LR, "10GBASE-LR (10GE)"),
+                (TYPE_10GE_LRM, "10GBASE-LRM (10GE)"),
+                (TYPE_10GE_LX4, "10GBASE-LX4 (10GE)"),
+                (TYPE_10GE_SR, "10GBASE-SR (10GE)"),
+                (TYPE_10GE_ZR, "10GBASE-ZR (10GE)"),
+                (TYPE_25GE_CR, "25GBASE-CR (25GE)"),
+                (TYPE_25GE_ER, "25GBASE-ER (25GE)"),
+                (TYPE_25GE_LR, "25GBASE-LR (25GE)"),
+                (TYPE_25GE_SR, "25GBASE-SR (25GE)"),
+                (TYPE_25GE_T, "25GBASE-T (25GE)"),
             ),
         ),
         (
@@ -1001,6 +1138,59 @@ class InterfaceTypeChoices(ChoiceSet):
                 (TYPE_800GE_OSFP_XD, "OSFP-XD (800GE)"),
                 (TYPE_1600GE_OSFP, "OSFP (1600GE)"),
                 (TYPE_1600GE_OSFP_XD, "OSFP-XD (1600GE)"),
+                (TYPE_40GE_CR4, "40GBASE-CR4 (40GE)"),
+                (TYPE_40GE_ER4, "40GBASE-ER4 (40GE)"),
+                (TYPE_40GE_FR4, "40GBASE-FR4 (40GE)"),
+                (TYPE_40GE_LR4, "40GBASE-LR4 (40GE)"),
+                (TYPE_40GE_SR4, "40GBASE-SR4 (40GE)"),
+                (TYPE_40GE_SR4_BD, "40GBASE-SR4-BD (40GE)"),
+                (TYPE_50GE_CR, "50GBASE-CR (50GE)"),
+                (TYPE_50GE_ER, "50GBASE-ER (50GE)"),
+                (TYPE_50GE_FR, "50GBASE-FR (50GE)"),
+                (TYPE_50GE_LR, "50GBASE-LR (50GE)"),
+                (TYPE_50GE_SR, "50GBASE-SR (50GE)"),
+                (TYPE_100GE_CR1, "100GBASE-CR1 (100GE)"),
+                (TYPE_100GE_CR2, "100GBASE-CR2 (100GE)"),
+                (TYPE_100GE_CR4, "100GBASE-CR4 (100GE)"),
+                (TYPE_100GE_CR10, "100GBASE-CR10 (100GE)"),
+                (TYPE_100GE_CWDM4, "100GBASE-CWDM4 (100GE)"),
+                (TYPE_100GE_DR, "100GBASE-DR (100GE)"),
+                (TYPE_100GE_ER4, "100GBASE-ER4 (100GE)"),
+                (TYPE_100GE_FR1, "100GBASE-FR1 (100GE)"),
+                (TYPE_100GE_LR1, "100GBASE-LR1 (100GE)"),
+                (TYPE_100GE_LR4, "100GBASE-LR4 (100GE)"),
+                (TYPE_100GE_SR1, "100GBASE-SR1 (100GE)"),
+                (TYPE_100GE_SR1_2, "100GBASE-SR1.2 (100GE)"),
+                (TYPE_100GE_SR2, "100GBASE-SR2 (100GE)"),
+                (TYPE_100GE_SR4, "100GBASE-SR4 (100GE)"),
+                (TYPE_100GE_SR10, "100GBASE-SR10 (100GE)"),
+                (TYPE_100GE_ZR, "100GBASE-ZR (100GE)"),
+                (TYPE_200GE_CR2, "200GBASE-CR2 (200GE)"),
+                (TYPE_200GE_CR4, "200GBASE-CR4 (200GE)"),
+                (TYPE_200GE_DR4, "200GBASE-DR4 (200GE)"),
+                (TYPE_200GE_ER4, "200GBASE-ER4 (200GE)"),
+                (TYPE_200GE_FR4, "200GBASE-FR4 (200GE)"),
+                (TYPE_200GE_LR4, "200GBASE-LR4 (200GE)"),
+                (TYPE_200GE_SR2, "200GBASE-SR2 (200GE)"),
+                (TYPE_200GE_SR4, "200GBASE-SR4 (200GE)"),
+                (TYPE_200GE_VR2, "200GBASE-VR2 (200GE)"),
+                (TYPE_400GE_CR4, "400GBASE-CR4 (400GE)"),
+                (TYPE_400GE_DR4, "400GBASE-DR4 (400GE)"),
+                (TYPE_400GE_ER8, "400GBASE-ER8 (400GE)"),
+                (TYPE_400GE_FR4, "400GBASE-FR4 (400GE)"),
+                (TYPE_400GE_FR8, "400GBASE-FR8 (400GE)"),
+                (TYPE_400GE_LR4, "400GBASE-LR4 (400GE)"),
+                (TYPE_400GE_LR8, "400GBASE-LR8 (400GE)"),
+                (TYPE_400GE_SR4, "400GBASE-SR4 (400GE)"),
+                (TYPE_400GE_SR4_2, "400GBASE-SR4_2 (400GE)"),
+                (TYPE_400GE_SR8, "400GBASE-SR8 (400GE)"),
+                (TYPE_400GE_SR16, "400GBASE-SR16 (400GE)"),
+                (TYPE_400GE_VR4, "400GBASE-VR4 (400GE)"),
+                (TYPE_400GE_ZR, "400GBASE-ZR (400GE)"),
+                (TYPE_800GE_CR8, "800GBASE-CR8 (800GE)"),
+                (TYPE_800GE_DR8, "800GBASE-DR8 (800GE)"),
+                (TYPE_800GE_SR8, "800GBASE-SR8 (800GE)"),
+                (TYPE_800GE_VR8, "800GBASE-VR8 (800GE)"),
             ),
         ),
         (
@@ -1015,6 +1205,8 @@ class InterfaceTypeChoices(ChoiceSet):
                 (TYPE_100GE_KP4, "100GBASE-KP4 (100GE)"),
                 (TYPE_100GE_KR2, "100GBASE-KR2 (100GE)"),
                 (TYPE_100GE_KR4, "100GBASE-KR4 (100GE)"),
+                (TYPE_2GE_KX, "2.5GBASE-KX (2.5GE)"),
+                (TYPE_5GE_KR, "5GBASE-KR (5GE)"),
             ),
         ),
         (
@@ -1027,6 +1219,8 @@ class InterfaceTypeChoices(ChoiceSet):
                 (TYPE_80211AD, "IEEE 802.11ad"),
                 (TYPE_80211AX, "IEEE 802.11ax"),
                 (TYPE_80211AY, "IEEE 802.11ay"),
+                (TYPE_80211BE, "IEEE 802.11be (Wi-Fi 7)"),
+                (TYPE_802154, "IEEE 802.15.4"),
                 (TYPE_802151, "IEEE 802.15.1 (Bluetooth)"),
                 (TYPE_OTHER_WIRELESS, "Other (Wireless)"),
             ),
@@ -1037,6 +1231,8 @@ class InterfaceTypeChoices(ChoiceSet):
                 (TYPE_GSM, "GSM"),
                 (TYPE_CDMA, "CDMA"),
                 (TYPE_LTE, "LTE"),
+                (TYPE_4G, "4G"),
+                (TYPE_5G, "5G"),
             ),
         ),
         (
@@ -1065,6 +1261,7 @@ class InterfaceTypeChoices(ChoiceSet):
                 (TYPE_64GFC_SFP_DD, "SFP-DD (64GFC)"),
                 (TYPE_64GFC_SFP_PLUS, "SFP+ (64GFC)"),
                 (TYPE_128GFC_QSFP28, "QSFP28 (128GFC)"),
+                (TYPE_128GFC_QSFP28_ALT, "QSFP28 (128GFC)"),
             ),
         ),
         (
@@ -1107,7 +1304,13 @@ class InterfaceTypeChoices(ChoiceSet):
             ),
         ),
         ("ATM", ((TYPE_XDSL, "xDSL"),)),
-        ("Coaxial", ((TYPE_DOCSIS, "DOCSIS"),)),
+        (
+            "Coaxial",
+            (
+                (TYPE_DOCSIS, "DOCSIS"),
+                (TYPE_MOCA, "MoCA"),
+            ),
+        ),
         (
             "PON",
             (
@@ -1117,6 +1320,9 @@ class InterfaceTypeChoices(ChoiceSet):
                 (TYPE_NG_PON2, "NG-PON2 (TWDM-PON) (4x10 Gbps)"),
                 (TYPE_EPON, "EPON (1 Gbps)"),
                 (TYPE_10G_EPON, "10G-EPON (10 Gbps)"),
+                (TYPE_25G_PON, "25G-PON"),
+                (TYPE_50G_PON, "50G-PON"),
+                (TYPE_BPON, "BPON"),
             ),
         ),
         (
