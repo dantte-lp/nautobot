@@ -5516,4 +5516,4 @@ sso = ["social-auth-core"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.10,<3.14"
-content-hash = "42d5a694a0aad8fd00efeba7d14fcfa482dbe162e304c405449ee065be820956"
+content-hash = "087fa7e0d8664557c612d4b6cdc5793c409c03502cbf7c26129abbca80a2c2a8"
